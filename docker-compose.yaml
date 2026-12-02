@@ -1,0 +1,80 @@
+version: '3.8'
+services:
+  nats:
+    image: nats:2.10.7
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    command: "--name N1 --cluster_name JSC -js -sd /user/share/ -m 8222"
+    volumes:
+      - ./data/nats_data:/user/share/jetstream
+   
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    restart: always
+    ports:
+      - 4321:5432
+    environment:
+      POSTGRES_USER: postgresql
+      POSTGRES_PASSWORD: 8aqR55MH36
+    command: ["postgres", "-c", "wal_level=logical"]
+    volumes:
+      - ./data/timescaledb:/var/lib/postgresql/data
+  electric:
+    image: electricsql/electric
+    depends_on:
+      - timescaledb
+    environment:
+      DATABASE_URL: "postgresql://postgresql:123123@timescaledb/postgres"
+      DATABASE_REQUIRE_SSL: "false"
+      LOGICAL_PUBLISHER_HOST: "electric"
+      PG_PROXY_PASSWORD: "7291ac"
+      AUTH_MODE: "insecure"
+    ports:
+      - "5133:5133"
+      - "5433:5433"
+      - "65432:65432"
+    restart: always
+  # pgadmin:
+  #   image: dpage/pgadmin4
+  #   container_name: pgadmin4_container
+  #   restart: always
+  #   ports:
+  #     - "8888:80"
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: user-name@domain-name.com
+  #     PGADMIN_DEFAULT_PASSWORD: PG@dmin
+  #   volumes:
+  #     - ./data/pgadmin-data:/var/lib/pgadmin
+  neo4j:
+    image: neo4j:5.15-community-ubi8          
+    ports:                    
+    - "7474:7474"
+    - "7687:7687"
+    volumes:                  
+    - ./data/neo4j/data:/data
+    - ./data/neo4j/backup:/backup
+    
+  # natsmonitor:
+  #   depends_on:
+  #     - nats
+  #   image: piotrpersona/nats-streaming-ui:latest
+  #   environment:
+  #     STAN_URL: http://nats:4222
+  #     STAN_MONITOR_URL: http://nats:8222 
+  #     STAN_CLUSTER: JSC
+  #   ports:
+  #     - 8282:8282
+  # superset:
+  #   container_name: superset
+  #   image: apache/superset
+  #   volumes:
+  #     - ./superset_config.py:/app/superset_config.py
+  #     - ./data/superset/postgres_data:/app/postgresql/data
+  #     - ./data/superset/charts:/app/superset/assets/charts
+  #     - ./data/superset/dashboards:/app/superset/assets/dashboards
+  #   environment:
+  #     SUPERSET_SECRET_KEY: admin
+  #     ENABLE_TEMPLATE_PROCESSING: True
+  #   ports:
+  #     - 8088:8088

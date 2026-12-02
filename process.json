@@ -1,0 +1,83 @@
+{
+    "apps": [
+        {
+            "name": "ss-api",
+            "script": "./index.js",
+            "node_args":"--experimental-loader=elastic-apm-node/loader.mjs",
+            "watch": false,
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "sync-starter",
+            "script": "./workers/starter.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "sync-hydrophone",
+            "script": "./workers/hydrophone.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "sync-feeder",
+            "script": "./workers/feeder.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "sync-do",
+            "script": "./workers/do.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "cron",
+            "script": "./workers/cron.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "sync-to-elk",
+            "script": "./workers/elk-sync.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "sync-aqua-bot",
+            "script": "./workers/aqua-bot.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "fileupload-server",
+            "script": "./fileupload-server.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "sync-line-thermosense",
+            "script": "./workers/line-thermosense.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        },
+        {
+            "name": "sync-water-pump",
+            "script": "./workers/water_pump_sensor.js",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        }
+    ]
+}
